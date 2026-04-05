@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topaz Technologies — AI-Powered Business Solutions</title>
+    <meta name="description" content="Topaz Technologies delivers AI-powered content, automation, and consulting services that help businesses move faster with less overhead.">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0C0C0E;
+            --bg-card: #141418;
+            --bg-card-hover: #1A1A20;
+            --topaz: #C8963E;
+            --topaz-light: #E2B866;
+            --topaz-dim: rgba(200, 150, 62, 0.12);
+            --text: #E8E6E1;
+            --text-muted: #9B9A97;
+            --text-dim: #6B6A68;
+            --border: rgba(255, 255, 255, 0.06);
+            --font-body: 'DM Sans', sans-serif;
+            --font-display: 'Playfair Display', serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ---- NAV ---- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(12, 12, 14, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--topaz);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--topaz-light);
+        }
+
+        .nav-cta {
+            background: var(--topaz);
+            color: var(--bg) !important;
+            padding: 0.55rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            transition: background 0.25s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--topaz-light) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 2rem 6rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -300px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 150, 62, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--topaz-dim);
+            border: 1px solid rgba(200, 150, 62, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--topaz-light);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            width: fit-content;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--topaz);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--topaz);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s ease 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--topaz);
+            color: var(--bg);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--topaz-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--topaz);
+            color: var(--topaz-light);
+        }
+
+        /* ---- SECTIONS ---- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--topaz);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin-bottom: 3rem;
+            line-height: 1.65;
+        }
+
+        /* ---- SERVICES GRID ---- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--topaz), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(200, 150, 62, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--topaz-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.01em;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .service-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--topaz);
+            background: var(--topaz-dim);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+
+        /* ---- HOW IT WORKS ---- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 0;
+        }
+
+        .step-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(200, 150, 62, 0.15);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .step h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ---- PRICING ---- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.25rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: rgba(200, 150, 62, 0.3);
+            background: linear-gradient(170deg, rgba(200, 150, 62, 0.06) 0%, var(--bg-card) 50%);
+        }
+
+        .price-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(200, 150, 62, 0.2);
+        }
+
+        .price-card .popular-tag {
+            position: absolute;
+            top: -1px;
+            right: 2rem;
+            background: var(--topaz);
+            color: var(--bg);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.35rem 0.85rem;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .price-name {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .price-amount {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        .price-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .price-features li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--topaz);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .price-card .btn-primary,
+        .price-card .btn-secondary {
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* ---- ABOUT ---- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--topaz);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ---- CTA ---- */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(200, 150, 62, 0.08), rgba(200, 150, 62, 0.02));
+            border: 1px solid rgba(200, 150, 62, 0.15);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-box h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--topaz-light);
+        }
+
+        /* ---- DIVIDER ---- */
+        .divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ---- ANIMATIONS ---- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---- MOBILE ---- */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(12, 12, 14, 0.97);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-cta {
+                text-align: center;
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 4rem;
+                min-height: auto;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo"><span>Topaz</span> Technologies</a>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="mailto:kendell@topaztech.co" class="nav-cta">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-badge">AI-Powered Business Services</div>
+        <h1>Your business,<br>running <em>faster</em></h1>
+        <p>Topaz Technologies helps businesses create better content, automate operations, and move at the speed of AI. No bloated teams. No wasted overhead. Just results.</p>
+        <div class="hero-buttons">
+            <a href="mailto:kendell@topaztech.co" class="btn-primary">Work With Us</a>
+            <a href="#services" class="btn-secondary">See Our Services</a>
+        </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-label">Services</div>
+        <h2 class="section-title">What we do</h2>
+        <p class="section-subtitle">We combine AI with real business expertise to deliver work that used to require entire departments.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">✍️</div>
+                <h3>AI Content Engine</h3>
+                <p>Blog posts, ad copy, product descriptions, email sequences, social media content. Written by AI, refined by humans, delivered fast.</p>
+                <span class="service-tag">Starting at $500</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Finance Automation</h3>
+                <p>Xero setup and optimization, bank rule configuration, invoice automation, reporting dashboards. We turn your back office into a machine.</p>
+                <span class="service-tag">Starting at $1,500</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Business Automation</h3>
+                <p>Workflow automation, CRM setup, data pipelines, and system integrations. We find what's costing you time and fix it.</p>
+                <span class="service-tag">Starting at $1,000</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Ad Creative Sprints</h3>
+                <p>Scroll-stopping ad variations for Meta, Google, and TikTok. Headlines, hooks, body copy, and image concepts delivered in days, not weeks.</p>
+                <span class="service-tag">Starting at $750</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>AI Research Tools</h3>
+                <p>Custom AI-powered research and news monitoring tools for your industry. Stay ahead of the market without the manual work.</p>
+                <span class="service-tag">Starting at $750</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💡</div>
+                <h3>AI Strategy Consulting</h3>
+                <p>Not sure where AI fits in your business? We audit your workflows, identify opportunities, and deliver a clear action plan.</p>
+                <span class="service-tag">Starting at $500</span>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+        <div class="section-label">Process</div>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">Simple, fast, no unnecessary meetings.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Tell us what you need</h3>
+                <p>Fill out a short brief or send us an email. We'll scope the work and get back to you within 24 hours.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>We get to work</h3>
+                <p>Our AI-powered workflow means we move fast. Most projects are delivered within 3 to 7 business days.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Review and refine</h3>
+                <p>You get one round of revisions included. We don't stop until you're happy with the work.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Launch and grow</h3>
+                <p>Deploy your content, automation, or tools. We're here for ongoing support if you need it.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Content packages</h2>
+        <p class="section-subtitle">Fixed pricing. No surprises. No hourly billing.</p>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="price-name">Starter</div>
+                <div class="price-amount">$500 <span>/ project</span></div>
+                <p class="price-desc">Perfect for small businesses that need quality content fast.</p>
+                <ul class="price-features">
+                    <li>5 blog posts or articles</li>
+                    <li>OR 20 social media posts</li>
+                    <li>OR 15 product descriptions</li>
+                    <li>1 round of revisions</li>
+                    <li>5 day turnaround</li>
+                </ul>
+                <a href="mailto:kendell@topaztech.co?subject=Starter Package" class="btn-secondary">Get Started</a>
+            </div>
+
+            <div class="price-card featured">
+                <div class="popular-tag">Most Popular</div>
+                <div class="price-name">Growth</div>
+                <div class="price-amount">$1,500 <span>/ project</span></div>
+                <p class="price-desc">A complete content sprint for businesses ready to scale.</p>
+                <ul class="price-features">
+                    <li>10 blog posts or articles</li>
+                    <li>30 social media posts with captions</li>
+                    <li>1 email sequence (5 emails)</li>
+                    <li>Ad copy for 2 platforms</li>
+                    <li>2 rounds of revisions</li>
+                </ul>
+                <a href="mailto:kendell@topaztech.co?subject=Growth Package" class="btn-primary">Get Started</a>
+            </div>
+
+            <div class="price-card">
+                <div class="price-name">Full Service</div>
+                <div class="price-amount">$3,000 <span>/ month</span></div>
+                <p class="price-desc">Ongoing content and automation, handled entirely for you.</p>
+                <ul class="price-features">
+                    <li>Everything in Growth</li>
+                    <li>LinkedIn ghostwriting (4x/week)</li>
+                    <li>Monthly content calendar</li>
+                    <li>Workflow automation setup</li>
+                    <li>Priority turnaround</li>
+                </ul>
+                <a href="mailto:kendell@topaztech.co?subject=Full Service" class="btn-secondary">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-label">About</div>
+        <h2 class="section-title">Built lean. Runs fast.</h2>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p>Topaz Technologies was founded on a simple idea: most businesses are overpaying for work that AI can do better, faster, and cheaper. We're not an agency with 50 employees and bloated retainers. We're a lean, AI-native operation that delivers real output.</p>
+                <p>Our founder has deep experience in finance, accounting technology, and business automation, having worked across 50+ client implementations in Xero, built custom dashboards and reporting tools, and helped businesses streamline everything from payroll to client onboarding.</p>
+                <p>We use AI the way it should be used: as infrastructure, not as a gimmick. Every deliverable is reviewed by a human before it reaches you. The AI handles the heavy lifting. We handle the quality.</p>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Client implementations</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">3-5</div>
+                    <div class="stat-label">Day average turnaround</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Wasted overhead</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24hr</div>
+                    <div class="stat-label">Response time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Ready to move faster?</h2>
+            <p>Tell us what you need. We'll scope it and get back to you within 24 hours.</p>
+            <a href="mailto:kendell@topaztech.co?subject=Project Inquiry" class="btn-primary">Start a Project</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Topaz Technologies LLC. All rights reserved. &nbsp;·&nbsp; <a href="mailto:kendell@topaztech.co">kendell@topaztech.co</a></p>
+    </footer>
+
+</body>
+</html>
